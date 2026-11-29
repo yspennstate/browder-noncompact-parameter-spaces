@@ -1,0 +1,631 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{corollaryC}{Corollary C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cl}{\operatorname{cl}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Browder's theorem over noncompact parameter spaces]{Browder's theorem over noncompact parameter spaces}
+\author{Yitzchak Shmalo}
+\date{29 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{47H10, 54H25, 55M20, 54D05}
+\keywords{Browder's theorem, parametrized fixed points, connected components, continuation}
+
+\begin{abstract}
+Browder's theorem says that for a continuous map $f\colon[0,1]\times Y\to Y$, with $Y$ compact and convex, some
+connected set of fixed pairs $(a,y)$, $f(a,y)=y$, projects onto $[0,1]$. Solan and Solan extended this to every
+compact connected parameter space and asked whether compactness can be dropped. It cannot: we give a closed connected
+set $A\subset\R^2$ with two path components and a polynomial map $f\colon A\times[-2,2]\to[-2,2]$ and two
+parameters, each with a single fixed point, whose fibres no connected set of fixed pairs joins. For path-connected $A$, with no
+compactness or countability assumption, and $Y$ compact, convex and metrizable, a component of the fixed point set
+does project onto $A$, so two path components is the least possible.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $A$ be a topological space (the \emph{parameter space}), let $Y$ be a topological space (the \emph{state
+space}), and let $f\colon A\times Y\to Y$ be continuous. The \emph{fixed point set} of $f$ is
+\begin{equation}\label{eq:X}
+X_f=\{(a,y)\in A\times Y:\ f(a,y)=y\},
+\end{equation}
+and for $a\in A$ the \emph{fibre} of $X_f$ over $a$ is $\{a\}\times\Fix f(a,\cdot)$, where
+$\Fix f(a,\cdot)=\{y\in Y: f(a,y)=y\}$. We write $\pi\colon A\times Y\to A$ for the projection. A
+\emph{component} of a space is a maximal connected subset; components are closed.
+
+Browder proved the following parametric form of the Brouwer and Schauder--Tychonoff fixed point theorems; the
+statement below is the one recorded by Solan and Solan \cite[Theorem~1]{SS22}.
+
+\begin{theorem}[Browder \cite{Browder}]\label{thm:browder}
+Let $Y$ be a nonempty compact convex subset of a locally convex Hausdorff topological vector space and let
+$f\colon[0,1]\times Y\to Y$ be continuous. Then $X_f$ has a connected component $C$ with $\pi(C)=[0,1]$.
+\end{theorem}
+
+Solan and Solan \cite{SS21} extended Theorem~\ref{thm:browder} to every nonempty compact connected Hausdorff
+parameter space $A$ in place of $[0,1]$, and in \cite[p.~3]{SS22} they ask whether the theorem
+extends to parameter spaces that are not necessarily compact. Amster \cite[Theorem~1.1]{Amster} showed that when
+$A$ is arcwise connected (and $Y$ is a closed bounded convex subset of a normed space with $f$ compact on
+$K\times Y$ for compact $K\subset A$), any two fibres can be joined by a connected subset of $X_f$. He observed
+that a union of such connecting sets need not be connected, asked whether a single connected subset of $X_f$
+projecting onto an arcwise connected $A$ always exists, and proved that it does when some fibre is a single point
+\cite[Corollary~1.1]{Amster}. Garc\'ia \cite{Garcia} treats parameter spaces that are Peano continua.
+
+Our first result answers the question of Solan and Solan in the negative, already for an interval as state space,
+a polynomial map, and a parameter space that is a closed connected subset of the plane.
+
+\begin{theoremA}
+Let $Y=[-2,2]$. There are a closed connected set $A\subset\R^2$, a polynomial map
+$f\colon A\times Y\to Y$ in the three variables $(x,z,y)$, and points $p,q\in A$ such that $\Fix f(p,\cdot)$
+and $\Fix f(q,\cdot)$ are single points and no connected subset of $X_f$ meets both $\{p\}\times Y$ and
+$\{q\}\times Y$. In particular no component of $X_f$ projects onto $A$. The set $A$ may be taken to have exactly
+two path components.
+\end{theoremA}
+
+In words: compactness cannot be removed from the theorem of Solan and Solan, even when the state space is an
+interval, the map is a polynomial and the parameter space is a closed subset of the plane.
+
+The parameter set is described in Section~\ref{sec:counter}: two curves wind up and down with growing height
+while they approach a vertical ray from the left and from the right, and the map is chosen so that its fixed
+points are the real roots of $y^3-y=xz$. The second result is the positive answer in the path-connected case,
+with no countability assumption on $A$.
+
+\begin{theoremB}
+Let $A$ be a nonempty path-connected space and let $Y$ be a nonempty compact convex metrizable subset of a
+locally convex Hausdorff topological vector space. For every continuous $f\colon A\times Y\to Y$ some component of
+$X_f$ projects onto $A$.
+\end{theoremB}
+
+Theorem~B is proved in Section~\ref{sec:path}, and Remark~\ref{rem:amster} shows that the same proof works in
+Amster's setting; so the extension of \cite[Theorem~1.2]{Amster} to arcwise connected parameter spaces that Amster
+asks about holds. Theorem~A is the main new result. The parameter
+sets of Theorem~A are unbounded, hence not compact, which is why the theorem of Solan and Solan does not apply to
+them, and they are not path-connected, which is why Theorem~B does not. Theorems~A and~B together show that the
+counterexample is as small as possible in three respects.
+
+\begin{corollaryC}
+In Theorem~A, the parameter set cannot have fewer than two path components, the state space cannot have
+dimension less than one, and the parameter set cannot be taken in $\R$.
+\end{corollaryC}
+
+\subsection*{Related work}
+Continuation theorems over parameter spaces of several, or infinitely many, dimensions were developed by
+Fitzpatrick, Massab\`o and Pejsachowicz \cite{FMP-Bull,FMP-Ann}, by Massab\`o and Pejsachowicz \cite{MP}, and by Ize,
+Massab\`o, Pejsachowicz and Vignoli \cite{IMPV}, using degree theory and complementing maps. For compact vector fields
+on a Banach space with parameters in $\R^m$, under a nonvanishing degree condition at one parameter, they give a
+closed connected set of zeros of dimension at least $m$ that projects onto $\R^m$ (in the form stated in
+\cite{FMP-Bull}). In \cite[Theorem~4.1]{IMPV} the parameter space is an arbitrary Banach space, and under
+properness, boundedness and dimension conditions the set of solutions contains a connected set that covers it. P\"otzsche and Skiba \cite{PS} prove a
+continuation principle for Fredholm maps with parameters in a connected manifold. Every path-connected space is a continuous image of a Hilbert space (Lemma~\ref{lem:hedgehog}),
+and pulling $f$ back along such a map turns Theorem~B into a statement with a Hilbert parameter space, which is the
+setting of those results. Whether Theorem~B then follows from \cite[Theorem~4.1]{IMPV} depends on its properness and
+dimension hypotheses for the pulled-back map, which we do not verify. The proof in Section~\ref{sec:path} does not use degree theory: it uses
+Theorem~\ref{thm:browder} on intervals, a separation lemma for compact spaces, and a compactness argument in a
+hyperspace.
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} collects two lemmas on compact spaces. Section~\ref{sec:counter} proves Theorem~A,
+Section~\ref{sec:path} proves Theorem~B, and Section~\ref{sec:sharp} proves Corollary~C and Lemma~\ref{lem:hedgehog}.
+A table of symbols is at the end of the paper.
+
+\section{Two lemmas on compact spaces}\label{sec:prelim}
+
+A subset of a space is \emph{clopen} if it is both open and closed. The \emph{quasi-component} of a point $x$ is
+the intersection of all clopen sets containing $x$; it contains the component of $x$. In a compact Hausdorff
+space the component and the quasi-component of every point coincide \cite[Theorem~6.1.23]{Engelking}.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Let $K$ be a compact Hausdorff space and $E,F\subset K$ disjoint closed sets such that no connected subset of $K$
+meets both. Then there is a clopen set $U\subset K$ with $E\subset U$ and $U\cap F=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in E$. The component of $x$ misses $F$, and it equals the quasi-component of $x$, so the closed subsets
+$W\cap F$ of the compact set $F$, where $W$ runs over the clopen sets containing $x$, have empty intersection.
+This family is closed under finite intersections, so $W_x\cap F=\emptyset$ for some clopen $W_x\ni x$. Finitely
+many $W_x$ cover the compact set $E$, and their union $U$ is clopen, contains $E$ and misses $F$. If $E$ is empty
+take $U=\emptyset$.
+\end{proof}
+
+\begin{lemma}[Crossing a slab]\label{lem:slab}
+Let $L$ be a compact connected Hausdorff space, $v\colon L\to\R$ continuous and $c<d$ real numbers with
+$\min v\le c$ and $\max v\ge d$. Then there is a compact connected set $D\subset v^{-1}([c,d])$ that meets both
+$v^{-1}(c)$ and $v^{-1}(d)$.
+\end{lemma}
+
+\begin{proof}
+Put $M=v^{-1}([c,d])$, $E=v^{-1}(c)$ and $F=v^{-1}(d)$. These are closed, hence compact, and $E,F$ are nonempty
+because $v(L)$ is an interval containing $\min v$ and $\max v$. If some component of $M$ meets $E$ and $F$, it is the
+required $D$. Otherwise Lemma~\ref{lem:sep} applied in $M$ gives a partition $M=M_1\cup M_2$ into disjoint sets,
+closed in $M$, with $E\subset M_1$ and $F\subset M_2$. Put
+\[
+L_1=M_1\cup v^{-1}\bigl((-\infty,c)\bigr),\qquad L_2=M_2\cup v^{-1}\bigl((d,\infty)\bigr).
+\]
+These sets are disjoint, nonempty and cover $L$. The closure of $v^{-1}((-\infty,c))$ lies in
+$v^{-1}((-\infty,c])$, which is contained in $L_1$ because $E\subset M_1$; and $M_1$ is closed in $L$. So $L_1$ is
+closed, and in the same way $L_2$ is closed. This contradicts the connectedness of $L$.
+\end{proof}
+
+\section{The counterexample}\label{sec:counter}
+
+The idea is as follows. Over a parameter with $w=xz$, the fixed points are the roots of the cubic $y^3-y=w$. When
+$w$ is near $1$ there is one root, near $1.32$; when $w$ is near $-1$ there is one root, near $-1.32$; and when $w$
+is near $0$ there are three roots, near $-1$, $0$ and $1$. A connected set of fixed points that passes from
+$w=1$ to $w=-1$ along a path of parameters must therefore cross the state $y=\frac12$ somewhere, and this is what
+happens in Browder's theorem. Our parameter set offers no path from $w>0$ to $w<0$. It consists of two curves that
+oscillate, with heights tending to infinity, as they approach a vertical ray from the right (where $w\ge0$) and from
+the left (where $w\le0$); see Figure~\ref{fig:A}. The two curves are linked to the ray only through limits. Over
+each curve, the low roots form small islands, one over each valley of the curve, and each island can be cut off
+from the rest of the fixed point set. Once the islands are removed nothing is left near $y=\frac12$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=3.2,yscale=0.55]
+\draw[->,gray] (-1.15,0) -- (1.2,0) node[right] {$x$};
+\draw[->,gray] (0,-0.3) -- (0,9.2) node[above] {$z$};
+\draw[very thick] (0,0) -- (0,8.9);
+\draw[thick,domain=1:8.7,samples=900,smooth] plot ({1/\x},{\x*2*abs(\x-round(\x))});
+\draw[thick,domain=1:8.7,samples=900,smooth] plot ({-1/\x},{\x*2*abs(\x-round(\x))});
+\node[right] at (1.0,1.1) {$A_+$};
+\node[left] at (-1.0,1.1) {$A_-$};
+\node[right] at (0.02,8.6) {$S$};
+\fill (1/1.5,1.5) circle (0.02 and 0.18) node[right] {\ $p$};
+\fill (-1/1.5,1.5) circle (0.02 and 0.18) node[left] {$q$\ };
+\node[below] at (1,0) {$1$};
+\node[below] at (-1,0) {$-1$};
+\end{tikzpicture}
+\caption{The parameter set $A$ of \eqref{eq:A}, drawn for $t\le8.7$. The arms $A_+$ and $A_-$ accumulate on the
+vertical ray $S$. On $A_+$ the product $w=xz$ runs between $0$ and $1$, on $A_-$ between $-1$ and $0$; the peaks
+$p=\alpha_+(\frac32)$ and $q=\alpha_-(\frac32)$ have $w=1$ and $w=-1$.}
+\label{fig:A}
+\end{figure}
+
+\subsection{The parameter set}
+For $t\ge1$ let $s(t)=2\dist(t,\Z)\in[0,1]$, a sawtooth function equal to $0$ at the integers and to $1$ at the
+half-integers. Put
+\begin{equation}\label{eq:A}
+A_\pm=\bigl\{(\pm 1/t,\ t\,s(t)) : t\ge1\bigr\},\qquad S=\{0\}\times[0,\infty),\qquad A=A_+\cup S\cup A_-.
+\end{equation}
+For a point $(x,z)\in A$ we write $w=xz$. On $A_+$ we have $w=s(t)$, on $A_-$ we have $w=-s(t)$, and on $S$ we have
+$w=0$. The point of $A_+$ (or $A_-$) with parameter $t$ is denoted $\alpha_\pm(t)$.
+
+\begin{lemma}\label{lem:A}
+\begin{enumerate}
+\item[(a)] $A$ is closed and connected in $\R^2$, and $A_+=A\cap\{x>0\}$ and $A_-=A\cap\{x<0\}$ are open in $A$.
+\item[(b)] Each of $A_+$, $A_-$ and $S$ is path-connected, and no compact connected subset of $A$ meets both
+$A_-$ and $A_+\cup S$, or both $A_+$ and $S$. Hence the path components of $A$ are $A_+$, $A_-$ and $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map $t\mapsto\alpha_+(t)$ is a homeomorphism of $[1,\infty)$ onto $A_+$, with inverse $(x,z)\mapsto1/x$.
+We claim that the closure of $A_+$ in $\R^2$ is $A_+\cup S$. A limit point $(x,z)$ of $A_+$ with $x>0$ lies on
+$A_+$, by continuity of the inverse map. If $x=0$ then $z\ge0$, since all heights are nonnegative. Conversely, let
+$z\ge0$. For every integer $n>z$ the height $t\,s(t)$ runs continuously from $0$ at $t=n$ to $n+\tfrac12$ at
+$t=n+\tfrac12$, so it takes the value $z$ at some $t_n\in[n,n+\frac12]$; then $\alpha_+(t_n)\to(0,z)$. The same holds
+for $A_-$. The closures $A_\pm\cup S$ are connected and contain $S$, so their union $A$ is connected; it is closed
+as a union of two closed sets. The statements about $A_\pm$ hold because $S\subset\{x=0\}$.
+
+(b) Path-connectedness of each piece is clear. Let $K\subset A$ be compact and connected and suppose $K$ meets
+$A_-$, at a point with first coordinate $-1/t_0$, and meets $A_+\cup S$, where $x\ge0$. The first coordinates of
+$K$ form a connected subset of $\R$, so they contain $[-1/t_0,0]$. The only point of $A$ with first coordinate
+$-1/t$, for $t\ge1$, is $\alpha_-(t)$. Hence $\alpha_-(n+\frac12)\in K$ for every integer $n\ge t_0$, and these
+points have heights $n+\frac12$, which are unbounded. This contradicts compactness. The other case is the mirror
+image. A path has compact connected image, so the path components are as stated.
+\end{proof}
+
+\subsection{The map}
+Let $Y=[-2,2]$, $P(y)=y^3-y$, and
+\begin{equation}\label{eq:f}
+f\bigl((x,z),y\bigr)=\frac{13y-y^3+xz}{12}=y-\frac{P(y)-w}{12}.
+\end{equation}
+Since $|w|\le1$ on $A$ and $\partial f/\partial y=(13-3y^2)/12\ge1/12$ on $Y$, the map $f(a,\cdot)$ is increasing on
+$Y$, and $f(a,\pm2)=(\pm18+w)/12\in[-19/12,19/12]$. So $f$ maps $A\times Y$ into $Y$. Its fixed points over $a$ are
+the roots in $Y$ of
+\begin{equation}\label{eq:cubic}
+P(y)=w.
+\end{equation}
+The cubic $P$ has a local maximum $c=2/(3\sqrt3)\approx0.385$ at $-1/\sqrt3$ and a local minimum $-c$ at
+$1/\sqrt3$. It is negative on $(-\infty,-1)\cup(0,1)$ and positive on $(-1,0)\cup(1,\infty)$.
+
+\begin{lemma}\label{lem:roots}
+\begin{enumerate}
+\item[(a)] For $w=1$ equation \eqref{eq:cubic} has exactly one root in $Y$, the real root $y_*\approx1.3247$ of
+$y^3-y-1$; for $w=-1$ it has exactly one root, $-y_*$.
+\item[(b)] If $w\ge0$, every root with $y<\frac12$ lies in $[-1,0]$, and then $w\le c$. Every root with $y\ge\frac12$
+satisfies $y\ge1$. In particular no root equals $\frac12$.
+\item[(c)] If $w\le0$, the statements of (b) hold with $y$ replaced by $-y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On $(-\infty,1/\sqrt3]$ we have $P\le c<1$, and on $[1/\sqrt3,2]$ the function $P$ increases from $-c$ to $6$,
+so $P(y)=1$ has exactly one root in $Y$. The case $w=-1$ follows because $P$ is odd.
+(b) If $P(y)=w\ge0$ and $y<\frac12$, the sign pattern of $P$ gives $y\in[-1,0]$, where $P\le c$. If $y\ge\frac12$
+the sign pattern gives $y\ge1$. (c) follows from (b) since $P$ is odd.
+\end{proof}
+
+\subsection{The valley sets}
+For integers $n\ge1$ define subsets of $X=X_f$ by
+\begin{align*}
+V_n^+&=\bigl\{(\alpha_+(t),y)\in X:\ |t-n|<\tfrac12,\ y<\tfrac12\bigr\},\\
+V_n^-&=\bigl\{(\alpha_-(t),y)\in X:\ |t-n|<\tfrac12,\ y>-\tfrac12\bigr\}.
+\end{align*}
+Here $t\ge1$ throughout, so the window for $n=1$ is $[1,\frac32)$. The windows cover $[1,\infty)$ except the
+half-integers $n+\frac12$, which are the parameters of the peaks, where $w=\pm1$.
+
+\begin{lemma}\label{lem:valley}
+Each $V_n^\pm$ is clopen in $X$. Every point of $X$ over $A_+$ that lies in no $V_n^+$ has $y\ge1$, and every point
+of $X$ over $A_-$ that lies in no $V_n^-$ has $y\le-1$.
+\end{lemma}
+
+\begin{proof}
+We treat $V_n^+$; the other case is symmetric. It is open in $X$ because $A_+$ is open in $A$
+(Lemma~\ref{lem:A}(a)), $t=1/x$ is continuous on $A_+$, and the defining inequalities are strict. If
+$(\alpha_+(t),y)\in V_n^+$ then $w=s(t)\ge0$ and $y<\frac12$, so by Lemma~\ref{lem:roots}(b) $y\in[-1,0]$ and
+$s(t)\le c$; as $|t-n|<\frac12$ we have $s(t)=2|t-n|$, so $|t-n|\le c/2$. Hence
+\[
+V_n^+=\bigl\{(\alpha_+(t),y):\ t\ge1,\ |t-n|\le c/2,\ y\in[-1,0],\ P(y)=s(t)\bigr\},
+\]
+the reverse inclusion being clear from $c/2<\frac12$ and $0<\frac12$. The right side is a continuous image of a
+closed bounded subset of $\R^2$, hence compact and closed in $X$. For the second statement, a point over
+$\alpha_+(t)$ with $t$ in no window has $t=n+\frac12$, $w=1$ and $y=y_*>1$; a point with $t$ in a window and not in
+$V_n^+$ has $y\ge\frac12$, hence $y\ge1$ by Lemma~\ref{lem:roots}(b).
+\end{proof}
+
+\subsection{Proof of Theorem A}
+Fix integers $m,n\ge1$ and put $p=\alpha_+(m+\frac12)$ and $q=\alpha_-(n+\frac12)$. Then $w(p)=1$ and $w(q)=-1$, so
+by Lemma~\ref{lem:roots}(a) the fibres over $p$ and $q$ are the single points $(p,y_*)$ and $(q,-y_*)$.
+
+Suppose $C\subset X$ is connected and meets both fibres; then it contains $(p,y_*)$ and $(q,-y_*)$. For each $k$
+and each sign, $C\cap V_k^\pm$ is clopen in $C$ (Lemma~\ref{lem:valley}) and is not all of $C$, since neither
+$(p,y_*)$ nor $(q,-y_*)$ belongs to it: the parameter of $p$ lies in no window, and $q\notin A_+$ (and
+symmetrically for $V_k^-$). So $C$ misses every valley set. By Lemma~\ref{lem:valley}, the points of $C$ over $A_+$
+have $y\ge1$ and those over $A_-$ have $y\le-1$; the points over $S$ have $w=0$ and $y\in\{-1,0,1\}$. So no point of
+$C$ has $y=\frac12$. But the projection of $C$ to $Y$ is connected and contains $y_*$ and $-y_*$, so it contains
+$\frac12$. This contradiction proves the first statement of Theorem~A for $A$ as in \eqref{eq:A}.
+
+\subsection{Two path components}
+Let $I=[0,1]\times\{1\}$ and $A'=A_-\cup S\cup I$. On $I$ we have $w=x\in[0,1]$, and \eqref{eq:f} with the same
+formula defines $f\colon A'\times Y\to Y$.
+
+\begin{proposition}\label{prop:two}
+$A'$ is closed and connected in $\R^2$ and has exactly two path components, $A_-$ and $S\cup I$. With $p'=(1,1)$
+and $q=\alpha_-(n+\frac12)$, the fibres over $p'$ and $q$ are the single points $(p',y_*)$ and $(q,-y_*)$, and no
+connected subset of $X_f$ meets both.
+\end{proposition}
+
+\begin{proof}
+$A'$ is the union of the closed connected set $\cl A_-=A_-\cup S$ and the segment $I$, which meet at $(0,1)$, so it is
+closed and connected. The set $S\cup I$ is path-connected, and the argument of Lemma~\ref{lem:A}(b), with
+$A_+\cup S$ replaced by $S\cup I$ (where again $x\ge0$), shows that no compact connected subset of $A'$ meets both
+$A_-$ and $S\cup I$. At $p'$ we have $w=1$, and at $q$ we have $w=-1$, so the fibres are as stated. The sets $V_k^-$
+are clopen in $X_f$ by the proof of Lemma~\ref{lem:valley}, since $A_-=A'\cap\{x<0\}$ is open in $A'$. A connected
+$C$ containing $(p',y_*)$ and $(q,-y_*)$ misses every $V_k^-$, so its points over $A_-$ have $y\le-1$. Over $S\cup I$
+we have $w\in[0,1]$, so by Lemma~\ref{lem:roots}(b) no fixed point there equals $\frac12$. As before, the projection
+of $C$ to $Y$ would contain $\frac12$, a contradiction.
+\end{proof}
+
+Proposition~\ref{prop:two} completes the proof of Theorem~A.
+
+\begin{remark}
+Both $A$ and $A'$ are closed subsets of the plane, hence locally compact, $\sigma$-compact, separable and completely
+metrizable. Every fibre of $X_f$ has at most three points, and the two specified fibres have one point each, so the
+singleton hypothesis of \cite[Corollary~1.1]{Amster} does not help once arcwise connectedness is dropped.
+\end{remark}
+
+\section{The path-connected case}\label{sec:path}
+
+The idea is as follows. Along a single path Browder's theorem already gives a connected set of fixed points from one
+end to the other, but crossings chosen separately for different paths need not lie in one component. We fix a base
+parameter $a_0$ and look at how a component can fail to reach a parameter $b$: then, along some path from $a_0$ to
+$b$, the fixed points that start in the trace of the component on the fibre over $a_0$ are cut off by a clopen set
+before the end. Such a cut is recorded by its trace on the fibre over $a_0$, a clopen subset of a compact
+metrizable set, and there are only countably many of those. We run one path along a ray that makes an excursion for
+every possible cut, take a single connected set of fixed points over the whole ray, and show that its component
+cannot be cut off by any of them.
+
+In this section $Y$ is a nonempty compact convex metrizable subset of a locally convex Hausdorff topological vector
+space, and $\rho$ is a metric on $Y$ inducing its topology. For a continuous $g\colon J\times Y\to Y$, where
+$J\subset\R$ is an interval, $X_g\subset J\times Y$ is its fixed point set \eqref{eq:X}, and $\tau(t,y)=t$ is the
+time coordinate.
+
+\subsection{Crossings on a ray}
+For a compact metric space $Z$ let $2^Z$ be the set of nonempty closed subsets of $Z$ with the Hausdorff metric
+$d_H$. We use four facts. Write $d$ for the metric of $Z$. (H1) $2^Z$ is compact, a theorem of Hausdorff \cite{Nadler}. (H2) The connected
+members of $2^Z$ form a closed subset: if $L_i\to L$ and $L=U\cup V$ with $U,V$ disjoint, nonempty and closed, let
+$\delta>0$ be the distance from $U$ to $V$; once $d_H(L_i,L)<\delta/3$, the set $L_i$ meets the open
+$\delta/3$-neighbourhoods of $U$ and of $V$, which are disjoint, and lies in their union, so $L_i$ is not connected. (H3) For closed $E\subset Z$ the set $\{L: L\cap E\neq\emptyset\}$ is closed: if $L_i\to L$
+and $e_i\in L_i\cap E$, a subsequence of $(e_i)$ converges to some $e\in E$, and the distance from $e$ to $L$ is at
+most $d(e,e_i)+d_H(L_i,L)\to0$, so $e\in L$. (H4) If $Z\subset Z'$ with the restricted metric, the set of pairs
+$(L,L')\in2^Z\times2^{Z'}$ with $L\subset L'$ is closed: if $L_i\subset L_i'$, $L_i\to L$ and $L_i'\to L'$, every
+point of $L$ is within $d_H(L,L_i)+d_H(L_i',L')$ of $L'$.
+
+\begin{lemma}\label{lem:ray}
+Let $g\colon[0,\infty)\times Y\to Y$ be continuous. There is a connected set $\Lambda\subset X_g$ with
+$\tau(\Lambda)=[0,\infty)$ such that for all $0\le c<d$ some compact connected subset of
+$\Lambda\cap([c,d]\times Y)$ meets both $\{c\}\times Y$ and $\{d\}\times Y$.
+\end{lemma}
+
+\begin{proof}
+Give $[0,\infty)\times Y$ the metric $|t-t'|+\rho(y,y')$. For an integer $j\ge1$ let $K_j=X_g\cap([0,j]\times Y)$,
+a compact set, and let $\mathcal H_j\subset 2^{K_j}$ consist of the compact connected $L\subset K_j$ that meet
+$\{0\}\times Y$ and $\{j\}\times Y$. By Theorem~\ref{thm:browder}, applied to $(u,y)\mapsto g(ju,y)$ on
+$[0,1]\times Y$, the set $\mathcal H_j$ is nonempty, and by (H1)--(H3) it is compact. In the compact product
+$\prod_{j\ge1}\mathcal H_j$ let $\mathcal C_m$ be the set of sequences with $L_j\subset L_{j+1}$ for $j<m$; it is
+closed by (H4). It is nonempty: choose $L_m\in\mathcal H_m$, and for $j=m-1,\dots,1$ apply Lemma~\ref{lem:slab} to
+$L_{j+1}$, $v=\tau$ and $[c,d]=[0,j]$ to get $L_j\in\mathcal H_j$ with $L_j\subset L_{j+1}$; choose the other terms
+freely. The sets $\mathcal C_m$ decrease, so they have a common element: a sequence $L_1\subset L_2\subset\cdots$
+with $L_j\in\mathcal H_j$. Let $\Lambda=\bigcup_j L_j$. It is connected, being an increasing union of connected
+sets, and $\tau(\Lambda)\supset[0,j]$ for every $j$. Given $0\le c<d$, choose $j\ge d$ and apply
+Lemma~\ref{lem:slab} to $L_j$ with $v=\tau$; the set it gives lies in $\Lambda\cap([c,d]\times Y)$.
+\end{proof}
+
+\subsection{Countably many clopen traces}
+
+\begin{lemma}\label{lem:countable}
+A compact metrizable space has at most countably many clopen subsets.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal B$ be a countable base. A clopen set $W$ is compact and open, so it is the union of finitely many
+members of $\mathcal B$ contained in $W$. There are countably many finite subfamilies of $\mathcal B$.
+\end{proof}
+
+\subsection{Proof of Theorem B}
+Let $X=X_f$. Fix $a_0\in A$ and put $T=\Fix f(a_0,\cdot)$, a compact subset of $Y$. For a path
+$\gamma\colon[0,1]\to A$ let $f_\gamma(s,y)=f(\gamma(s),y)$ and let $X_\gamma=X_{f_\gamma}\subset[0,1]\times Y$, a
+compact set. The map $(s,y)\mapsto(\gamma(s),y)$ sends $X_\gamma$ continuously into $X$.
+
+\begin{definition}
+A clopen set $Q\subset T$ is \emph{admissible} if there are a path $\gamma$ with $\gamma(0)=a_0$ and a clopen subset
+$U$ of $X_\gamma$ such that $U\cap(\{0\}\times Y)=\{0\}\times Q$ and $U\cap(\{1\}\times Y)=\emptyset$.
+\end{definition}
+
+For every clopen $U\subset X_\gamma$ the set $U\cap(\{0\}\times Y)$ is clopen in $X_\gamma\cap(\{0\}\times
+Y)=\{0\}\times T$, so its trace $\{y:(0,y)\in U\}$ is a clopen subset of $T$. By Lemma~\ref{lem:countable} there
+are countably many admissible sets; list them as $Q_1,Q_2,\dots$ (the list may be finite or empty) and fix for
+each $Q_k$ a path $\gamma_k$ and a set $U_k$ as in the definition.
+
+Define $\sigma\colon[0,\infty)\to A$ by $\sigma(t)=\gamma_k(t-2k+2)$ for $t\in[2k-2,2k-1]$ and
+$\sigma(t)=\gamma_k(2k-t)$ for $t\in[2k-1,2k]$, for each $k$ in the list, and $\sigma(t)=a_0$ for all larger $t$.
+The pieces agree at their common endpoints ($\gamma_k(0)=a_0$ at even integers), and only finitely many pieces meet
+a bounded interval, so $\sigma$ is continuous. Let $g(t,y)=f(\sigma(t),y)$ and let $\Lambda\subset X_g$ be the set
+of Lemma~\ref{lem:ray}. Its image $\Phi(\Lambda)$ under $\Phi(t,y)=(\sigma(t),y)$ is a connected subset of $X$; let
+$K$ be the component of $X$ containing it. It meets the fibre over $a_0=\sigma(0)$. Put
+$T_K=\{y:(a_0,y)\in K\}\subset T$.
+
+We show $\pi(K)=A$. Suppose $b\in A\setminus\pi(K)$ and choose a path $\gamma$ from $a_0$ to $b$. Let
+$E=\{0\}\times T_K$ and $F=X_\gamma\cap(\{1\}\times Y)$, disjoint closed subsets of $X_\gamma$ ($T_K$ is closed
+because $K$ is closed in $X$). If a connected $D\subset X_\gamma$ met both, its image in $X$ would be connected, would
+meet $K$ at a point $(a_0,y)$ with $y\in T_K$, hence lie in $K$, and would contain a point over $\gamma(1)=b$; this is
+impossible. By Lemma~\ref{lem:sep} there is a clopen $U\subset X_\gamma$ with $E\subset U$ and $U\cap F=\emptyset$.
+Its trace $Q$ on $T$ is clopen and contains $T_K$, and $(\gamma,U)$ shows that $Q$ is admissible. So $Q=Q_k$ for
+some $k$.
+
+Now use the excursion along $\gamma_k$ (not $\gamma$). By Lemma~\ref{lem:ray} there is a compact connected
+$D\subset\Lambda\cap([2k-2,2k-1]\times Y)$ meeting the fibres over $2k-2$ and $2k-1$. On this interval
+$g(t,y)=f_{\gamma_k}(t-2k+2,y)$, so $D'=\{(t-2k+2,y):(t,y)\in D\}$ is a connected subset of $X_{\gamma_k}$ meeting
+$\{0\}\times Y$ and $\{1\}\times Y$. A point $(0,y)$ of $D'$ comes from $(2k-2,y)\in\Lambda$, and
+$\Phi(2k-2,y)=(a_0,y)\in K$, so $y\in T_K\subset Q_k$ and $(0,y)\in U_k$. Since $U_k$ is clopen in $X_{\gamma_k}$ and
+$D'$ is connected, $D'\subset U_k$. But $D'$ meets $\{1\}\times Y$ and $U_k$ does not. This contradiction shows
+$\pi(K)=A$ and proves Theorem~B.
+\qed
+
+\begin{remark}
+Metrizability of $Y$ was used twice: to make $T$ have countably many clopen subsets, so that one ray can visit every
+admissible trace, and to work with the Hausdorff metric in Lemma~\ref{lem:ray}. No countability is assumed on $A$.
+A union of crossings chosen independently for pairs of points can be disconnected, which is the difficulty
+\cite{Amster} points out; the nested crossings of Lemma~\ref{lem:ray} and the use of the trace on the single fibre
+over $a_0$ avoid it.
+\end{remark}
+
+\begin{remark}[Amster's setting]\label{rem:amster}
+Let $Y$ be a nonempty closed bounded convex subset of a normed space and let $f\colon A\times Y\to Y$ be continuous
+with $f(K\times Y)$ compact for every compact $K\subset A$, as in \cite[Theorem~1.1]{Amster}, with $A$
+path-connected. Then some component of $X_f$ projects onto $A$. The proof above applies with two changes. First, for
+a compact $K\subset A$ every fixed pair over $K$ lies in the compact set $K\times f(K\times Y)$, so the sets $T$,
+$X_\gamma$ and $K_j$ are compact, and they are metrizable because $Y$ is a subset of a normed space; this is the only
+way compactness and metrizability of $Y$ were used. Second, in the proof of Lemma~\ref{lem:ray},
+Browder's theorem (Theorem~\ref{thm:browder}) is replaced by Amster's theorem \cite[Theorem~1.1]{Amster} applied to $(t,y)\mapsto g(t,y)$ with parameter
+space $[0,j]$: it gives a connected set of fixed pairs meeting the fibres over $0$ and $j$, and its closure is a
+compact connected subset of $K_j$ with the same property.
+\end{remark}
+
+\section{Sharpness}\label{sec:sharp}
+
+We prove Corollary~C and then show that Theorem~B is equivalent to its special case with a Hilbert parameter space.
+
+\begin{proof}[Proof of Corollary~C]
+The state space $Y=[-2,2]$ of Theorem~A is compact, convex and metrizable. If the parameter set is path-connected,
+Theorem~B gives a component of $X_f$ projecting onto it, so a counterexample needs at least two path components, and
+Proposition~\ref{prop:two} has exactly two. A compact convex set of dimension zero is a point, and then $X_f$ is
+homeomorphic to $A$, which is connected. A connected subset of $\R$ is an interval, hence path-connected, and
+Theorem~B applies again.
+\end{proof}
+
+The next lemma explains the remark in the introduction relating Theorem~B to continuation over Banach parameter
+spaces. For a cardinal $\kappa$, $\ell^2(\kappa)$ is the Hilbert space of square-summable families
+$(x_\alpha)_{\alpha<\kappa}$.
+
+\begin{lemma}\label{lem:hedgehog}
+Every nonempty path-connected space $A$ is a continuous image of $\ell^2(\kappa)$ for some infinite cardinal $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Fix $a_0\in A$ and choose paths $\gamma_\alpha\colon[0,1]\to A$, $\alpha<\kappa$, with $\gamma_\alpha(0)=a_0$ and
+$\{\gamma_\alpha(1):\alpha<\kappa\}=A$; repeating paths, we may take $\kappa$ infinite, so every $x$ has at
+least two coordinates. The hedgehog $H(\kappa)$ is the set of pairs $(\alpha,r)$ with $r\in(0,1]$ together with a
+centre $o$, with the metric $d((\alpha,r),(\alpha,r'))=|r-r'|$, $d((\alpha,r),(\beta,r'))=r+r'$ for $\alpha\neq\beta$ and
+$d((\alpha,r),o)=r$. For $x\in\ell^2(\kappa)$ let $h(x)$ be the largest $|x_\alpha|$ minus the second largest (both
+exist since $|x_\alpha|\to0$). Both order statistics are $1$-Lipschitz for the supremum norm, so $h$ is
+$2$-Lipschitz for the norm of $\ell^2(\kappa)$. Define $\varphi(x)=o$ if $h(x)=0$ and $\varphi(x)=(\alpha,\min(1,h(x)))$
+if $h(x)>0$, where $\alpha$ is the unique index of the largest coordinate. Then $d(\varphi(x),o)\le h(x)$ gives
+continuity where $h(x)=0$, and where $h(x)>0$ the index $\alpha$ is locally constant. It is onto:
+$\varphi(r e_\alpha)=(\alpha,r)$ and $\varphi(0)=o$. Define $\psi\colon H(\kappa)\to A$ by $\psi(o)=a_0$ and
+$\psi(\alpha,r)=\gamma_\alpha(\max(0,2r-1))$. It is constant on the ball of radius $\frac12$ about $o$, and the ball of
+radius $r$ about $(\alpha,r)$ lies in the spine $\alpha$, where $\psi$ is continuous. So $\psi\circ\varphi$ is a
+continuous surjection.
+\end{proof}
+
+If $e\mapsto a(e)$ is such a surjection and $\Sigma$ is a connected subset of the fixed point set of
+$(e,y)\mapsto f(a(e),y)$ projecting onto $\ell^2(\kappa)$, then the image of $\Sigma$ under $(e,y)\mapsto(a(e),y)$ is
+a connected subset of $X_f$ projecting onto $A$. So Theorem~B is equivalent to its special case in which $A$ is a
+Hilbert space. The parameter sets of Theorem~A are not path-connected, and no such reduction applies to them.
+
+\section{Concluding remarks}\label{sec:open}
+
+For compact convex metrizable state spaces, Theorems~A and~B give the following: a component projecting onto the parameter
+space exists for every path-connected parameter space, and may fail to exist for a connected parameter space with
+two path components. The case of a compact convex state space that is not metrizable, over a path-connected
+parameter space, remains open. The proof of Theorem~B uses metrizability to have only countably many clopen subsets
+of the fibre over $a_0$, so that one ray can visit all of them.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI) proposed the counterexample of Section~\ref{sec:counter} and the argument of
+Section~\ref{sec:path}. Claude Opus~5.5 (Anthropic), working in Claude Code, checked both arguments, supplied
+Lemma~\ref{lem:hedgehog}, compared the results with the literature and wrote the proofs as given here and the text. A
+second Claude agent read both proofs independently. The author directed the work and is responsible for the content
+of the paper and for decisions concerning its dissemination.
+
+The results rest on the work of others. Theorem~\ref{thm:browder} is due to Browder \cite{Browder}; the compact
+parameter case and the question answered by Theorem~A are due to Solan and Solan \cite{SS21,SS22}; the arcwise
+connected setting and the question addressed by Theorem~B are due to Amster \cite{Amster}.
+
+\section*{Code and data availability}
+No code or data were used. The source of this paper is available at
+\url{https://github.com/yspennstate/browder-noncompact-parameter-spaces}; for Math Brain and the Brain framework see
+\cite{MathBrainRepo,BrainFramework}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Amster} P.~Amster, On a theorem by Browder and its application to nonlinear boundary value problems,
+\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023), no.~4, 1907--1925, \url{https://doi.org/10.1112/blms.12827}.
+
+\bibitem{Browder} F.~E.~Browder, On continuity of fixed points under deformations of continuous mappings,
+\emph{Summa Brasil. Math.} \textbf{4} (1960), 183--191.
+
+\bibitem{Engelking} R.~Engelking, \emph{General Topology}, revised and completed edition, Sigma Series in Pure
+Mathematics~6, Heldermann, Berlin, 1989.
+
+\bibitem{FMP-Bull} P.~M.~Fitzpatrick, I.~Massab\`o and J.~Pejsachowicz, Complementing maps, continuation and global
+bifurcation, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{9} (1983), no.~1, 79--81,
+\url{https://doi.org/10.1090/S0273-0979-1983-15161-3}.
+
+\bibitem{FMP-Ann} P.~M.~Fitzpatrick, I.~Massab\`o and J.~Pejsachowicz, Global several-parameter bifurcation and
+continuation theorems: a unified approach via complementing maps, \emph{Math. Ann.} \textbf{263} (1983), 61--73,
+\url{https://doi.org/10.1007/BF01457084}.
+
+\bibitem{Garcia} G.~Garc\'ia, A generalization of Browder's theorem to parametric DND-condensing mappings,
+\emph{Rend. Circ. Mat. Palermo (2)} \textbf{74} (2025), no.~5, Paper No.~141,
+\url{https://doi.org/10.1007/s12215-025-01259-9}.
+
+\bibitem{IMPV} J.~Ize, I.~Massab\`o, J.~Pejsachowicz and A.~Vignoli, Structure and dimension of global branches of
+solutions to multiparameter nonlinear equations, \emph{Trans. Amer. Math. Soc.} \textbf{291} (1985), 383--435,
+\url{https://doi.org/10.1090/S0002-9947-1985-0800246-0}.
+
+\bibitem{MP} I.~Massab\`o and J.~Pejsachowicz, On the connectivity properties of the solution set of parametrized
+families of compact vector fields, \emph{J. Funct. Anal.} \textbf{59} (1984), 151--166,
+\url{https://doi.org/10.1016/0022-1236(84)90069-7}.
+
+\bibitem{Nadler} S.~B.~Nadler, Jr., \emph{Continuum Theory: An Introduction}, Monographs and Textbooks in Pure and
+Applied Mathematics~158, Marcel Dekker, New York, 1992.
+
+\bibitem{PS} C.~P\"otzsche and R.~Skiba, A continuation principle for Fredholm maps I: theory and basics,
+\emph{Math. Nachr.} \textbf{293} (2020), 983--1003, \url{https://doi.org/10.1002/mana.201800450}.
+
+\bibitem{SS21} E.~Solan and O.~N.~Solan, Browder's theorem with general parameter space, \emph{J. Fixed Point Theory
+Appl.} \textbf{24} (2022), no.~1, Paper No.~10, \url{https://doi.org/10.1007/s11784-021-00926-5}.
+
+\bibitem{SS22} E.~Solan and O.~N.~Solan, Browder's theorem: from one-dimensional parameter space to general
+parameter space, preprint, 2022, \url{https://arxiv.org/abs/2210.16369}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\noindent\begin{tabular}{@{}p{0.22\textwidth}p{0.56\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$A$, $Y$ & parameter space and state space & Section~\ref{sec:intro}\\
+$X_f$ & fixed point set $\{(a,y): f(a,y)=y\}$ & \eqref{eq:X}\\
+$\Fix f(a,\cdot)$ & fixed points of $f(a,\cdot)$; the fibre of $X_f$ over $a$ is $\{a\}\times\Fix f(a,\cdot)$ & Section~\ref{sec:intro}\\
+$\pi$ & projection $A\times Y\to A$ & Section~\ref{sec:intro}\\
+$s(t)$ & sawtooth $2\dist(t,\Z)$ & \eqref{eq:A}\\
+$A_\pm$, $S$ & the two arms and the vertical ray of the parameter set & \eqref{eq:A}\\
+$\alpha_\pm(t)$ & point of $A_\pm$ with parameter $t\ge1$ & Section~\ref{sec:counter}\\
+$w$ & the product $xz$ of the coordinates of a parameter $(x,z)$ & Section~\ref{sec:counter}\\
+$P(y)$ & the cubic $y^3-y$ & \eqref{eq:f}\\
+$c$ & $2/(3\sqrt3)$, the local maximum of $P$ & Section~\ref{sec:counter}\\
+$y_*$ & real root of $y^3-y-1$, about $1.3247$ & Lemma~\ref{lem:roots}\\
+$V_n^\pm$ & valley sets, clopen in $X_f$ & Lemma~\ref{lem:valley}\\
+$p$, $q$ & peaks $\alpha_+(m+\frac12)$ and $\alpha_-(n+\frac12)$, with the single fixed points $y_*$ and $-y_*$ & Section~\ref{sec:counter}\\
+$C$ & a connected subset of $X_f$ (in Theorem~\ref{thm:browder}, a component) & Sections~\ref{sec:intro}, \ref{sec:counter}\\
+$E$, $F$, $U$ & disjoint closed sets and a clopen set separating them & Lemma~\ref{lem:sep}\\
+$I$, $A'$ & the segment $[0,1]\times\{1\}$ and the parameter set $A_-\cup S\cup I$ & Proposition~\ref{prop:two}\\
+$\tau$ & time coordinate $(t,y)\mapsto t$ & Section~\ref{sec:path}\\
+$2^Z$, $d_H$ & nonempty closed subsets of a compact metric space $Z$; Hausdorff metric & Section~\ref{sec:path}\\
+$K_j$, $\mathcal H_j$ & $X_g\cap([0,j]\times Y)$; its compact connected subsets crossing $[0,j]$ & Lemma~\ref{lem:ray}\\
+$\Lambda$ & nested union of crossings of a ray & Lemma~\ref{lem:ray}\\
+$a_0$, $T$ & base parameter and its fixed point set & Section~\ref{sec:path}\\
+$f_\gamma$, $X_\gamma$ & pull-back of $f$ along a path $\gamma$ and its fixed point set & Section~\ref{sec:path}\\
+$Q_k$, $\gamma_k$, $U_k$ & admissible traces with their witnessing paths and clopen sets & Section~\ref{sec:path}\\
+$\sigma$, $g$, $\Phi$ & the ray path through all excursions, the pulled-back map, and $(t,y)\mapsto(\sigma(t),y)$ & Section~\ref{sec:path}\\
+$K$, $T_K$ & the component of $X_f$ containing $\Phi(\Lambda)$ and its trace on $T$ & Section~\ref{sec:path}\\
+$\ell^2(\kappa)$, $H(\kappa)$ & Hilbert space of square-summable families; metric hedgehog & Lemma~\ref{lem:hedgehog}\\
+\bottomrule
+\end{tabular}
+
+\end{document}
