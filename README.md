@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
+DOI: [10.5281/zenodo.24661211](https://doi.org/10.5281/zenodo.24661211).
+
 Browder's theorem says that for a continuous map f: [0,1] x Y -> Y, with Y a compact convex subset of a locally convex
 space, some connected set of fixed pairs (a, y), f(a, y) = y, projects onto [0,1]. Solan and Solan extended this to
 every compact connected Hausdorff parameter space and asked whether compactness of the parameter space can be dropped.
