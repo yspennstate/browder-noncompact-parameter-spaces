@@ -1,5 +1,7 @@
 # Browder's theorem over noncompact parameter spaces
 
+[Paper (PDF)](paper/main.pdf)
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 DOI: [10.5281/zenodo.24661211](https://doi.org/10.5281/zenodo.24661211).
